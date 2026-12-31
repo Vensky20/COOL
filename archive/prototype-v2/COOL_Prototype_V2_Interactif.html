@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COOL — More than a platform (Prototype Interactif V2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #10121b;
+      --bg-panel: #191b27;
+      --bg-panel-hover: #212434;
+      --bg-elevated: #25283a;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(168, 85, 247, 0.4);
+      --primary: #7029e8;
+      --primary-glow: #a855f7;
+      --primary-soft: rgba(112, 41, 232, 0.16);
+      --text-main: #f3f4f8;
+      --text-muted: #8f93a8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(112, 41, 232, 0.14), transparent 32%),
+        radial-gradient(circle at 88% 85%, rgba(168, 85, 247, 0.10), transparent 35%);
+      color: var(--text-main);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Layout Grid */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr) 330px;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      gap: 24px;
+      padding: 0 24px;
+    }
+
+    /* Sidebar Left */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border-subtle);
+      padding-right: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+      box-shadow: 0 8px 24px rgba(112, 41, 232, 0.45);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .brand-text small {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-panel);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: #fff;
+      border-color: var(--border-accent);
+      font-weight: 600;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-glow));
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 13px 20px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(112, 41, 232, 0.35);
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(168, 85, 247, 0.48);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      font-weight: 500;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary-glow);
+      background: var(--bg-panel-hover);
+    }
+
+    .user-mini-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #a855f7);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    /* Main Column */
+    .main-content {
+      padding: 28px 0 90px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 12px 18px 12px 42px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary-glow);
+      box-shadow: 0 0 0 3px rgba(112, 41, 232, 0.2);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .quick-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .quick-card:hover {
+      border-color: var(--primary-glow);
+      background: var(--bg-panel-hover);
+      transform: translateY(-2px);
+    }
+
+    .quick-card .q-icon {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .quick-card h4 {
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+
+    .quick-card p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Filter Chips */
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .chip {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .chip:hover {
+      color: var(--text-main);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Feed Cards */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .post-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      transition: var(--transition);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .post-card:hover {
+      border-color: rgba(168, 85, 247, 0.25);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .post-author-info h4 {
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .post-author-info span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .badge-tag {
+      font-size: 0.73rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .badge-collab {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-challenge {
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.4);
+    }
+
+    .post-title {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .post-desc {
+      color: #cbd0e0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .post-visual {
+      width: 100%;
+      height: 230px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .post-visual-overlay {
+      position: relative;
+      z-index: 2;
+      background: rgba(16, 18, 27, 0.72);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      font-size: 0.82rem;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .post-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .action-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-elevated);
+    }
+
+    .action-btn.liked {
+      color: #f43f5e;
+      border-color: rgba(244, 63, 94, 0.4);
+      background: rgba(244, 63, 94, 0.12);
+    }
+
+    .action-btn.saved {
+      color: #f59e0b;
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .collab-cta {
+      background: var(--primary-soft);
+      color: #d8b4fe;
+      border: 1px solid var(--border-accent);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .collab-cta:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .collab-cta.sent {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.4);
+      cursor: default;
+    }
+
+    /* Comments Drawer inside Post */
+    .comments-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-subtle);
+      display: none;
+    }
+
+    .comments-box.open {
+      display: block;
+    }
+
+    .comment-item {
+      font-size: 0.84rem;
+      padding: 8px 12px;
+      background: var(--bg-main);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .comment-item strong {
+      color: var(--primary-glow);
+      margin-right: 6px;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .comment-form input {
+      flex: 1;
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 8px 14px;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    /* Right Panel */
+    .right-panel {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+    }
+
+    .widget {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .widget-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .widget-header h3 {
+      font-size: 1rem;
+    }
+
+    .challenge-card {
+      background: linear-gradient(145deg, rgba(112, 41, 232, 0.22), rgba(25, 27, 39, 0.95));
+      border: 1px solid var(--border-accent);
+    }
+
+    .progress-wrap {
+      margin: 14px 0;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-glow));
+      border-radius: var(--radius-pill);
+      transition: width 0.5s ease;
+    }
+
+    .opp-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .opp-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .opp-item h4 {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .opp-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .creator-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 9, 14, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary-glow);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--bg-elevated);
+      border-left: 4px solid var(--primary-glow);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      font-size: 0.88rem;
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(25, 27, 39, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+      justify-content: space-around;
+      z-index: 90;
+    }
+
+    /* Responsive */
+    @media (max-width: 1150px) {
+      .app-shell {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+      .right-panel {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+      }
+      .sidebar {
+        display: none;
+      }
+      .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .mobile-nav {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand" onclick="switchView('feed')">
+          <div class="brand-logo">∞</div>
+          <div class="brand-text">
+            <span>COOL</span>
+            <small>More than a platform</small>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-item active" data-view="feed" onclick="switchView('feed')">
+            <span>🏠</span> Fil créatif
+          </button>
+          <button class="nav-item" data-view="collabs" onclick="switchView('collabs')">
+            <span>🤝</span> Collabs ouvertes <span class="nav-badge" id="collabCountBadge">2</span>
+          </button>
+          <button class="nav-item" data-view="challenges" onclick="switchView('challenges')">
+            <span>⚡</span> Challenges
+          </button>
+          <button class="nav-item" data-view="opportunities" onclick="switchView('opportunities')">
+            <span>💼</span> Opportunités <span class="nav-badge">3</span>
+          </button>
+          <button class="nav-item" data-view="saved" onclick="switchView('saved')">
+            <span>🔖</span> Favoris <span class="nav-badge" id="savedCountBadge">0</span>
+          </button>
+        </nav>
+
+        <div style="margin-top: 24px;">
+          <button class="btn-primary" style="width: 100%;" onclick="openCreateModal(false)">
+            <span>+</span> Publier une création
+          </button>
+        </div>
+      </div>
+
+      <div class="user-mini-card">
+        <div class="avatar">PG</div>
+        <div style="overflow: hidden;">
+          <div style="font-weight: 600; font-size: 0.9rem; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;">PG Le Tenace</div>
+          <div style="font-size: 0.75rem; color: #34d399;">● Dispo pour collab</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <div class="top-bar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Rechercher un projet, un créateur, une compétence (UI, Python, Branding)..." oninput="renderFeed()" />
+        </div>
+        <button class="btn-secondary" onclick="openCreateModal(true)">⚡ Participer au défi</button>
+      </div>
+
+      <!-- Quick Actions -->
+      <section class="quick-actions">
+        <button class="quick-card" onclick="openCreateModal(false)">
+          <span class="q-icon">🎨</span>
+          <h4>Publier</h4>
+          <p>Partager un visuel ou code</p>
+        </button>
+        <button class="quick-card" onclick="openCreateModal(true)">
+          <span class="q-icon">🏆</span>
+          <h4>Défi Hebdo</h4>
+          <p>Soumettre ma création</p>
+        </button>
+        <button class="quick-card" onclick="switchView('collabs')">
+          <span class="q-icon">🚀</span>
+          <h4>Co-créer</h4>
+          <p>Rejoindre un projet actif</p>
+        </button>
+        <button class="quick-card" onclick="switchView('opportunities')">
+          <span class="q-icon">💎</span>
+          <h4>Missions</h4>
+          <p>Explorer les offres</p>
+        </button>
+      </section>
+
+      <!-- Filter Chips -->
+      <div class="filter-tabs" id="filterTabs">
+        <button class="chip active" data-cat="ALL" onclick="setCategory('ALL', this)">Pour toi</button>
+        <button class="chip" data-cat="TRENDING" onclick="setCategory('TRENDING', this)">🔥 Tendances</button>
+        <button class="chip" data-cat="Design" onclick="setCategory('Design', this)">Design & Branding</button>
+        <button class="chip" data-cat="Code" onclick="setCategory('Code', this)">Dev & Tech</button>
+        <button class="chip" data-cat="COLLAB" onclick="setCategory('COLLAB', this)">🤝 Collabs ouvertes</button>
+      </div>
+
+      <!-- Dynamic Section Title -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 id="sectionHeading" style="font-size: 1.2rem;">Fil créatif — Pour toi</h2>
+        <span id="postsCounter" style="font-size: 0.82rem; color: var(--text-muted);"></span>
+      </div>
+
+      <!-- Feed Container -->
+      <div class="feed-list" id="feedContainer"></div>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel">
+      <!-- Weekly Challenge Widget -->
+      <div class="widget challenge-card">
+        <div class="widget-header">
+          <h3>⚡ Défi de la semaine</h3>
+          <span class="badge-tag badge-challenge">J-3</span>
+        </div>
+        <p style="font-size: 0.88rem; color: #e2e4f0; line-height: 1.45;">
+          <strong>« Identité Visuelle Futuriste »</strong> : Créez un logo ou une interface sombre minimaliste autour du thème de l'infini.
+        </p>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Objectif communautaire</span>
+            <strong id="challengePercentText">68% (68/100)</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="challengeProgressBar" style="width: 68%;"></div>
+          </div>
+        </div>
+        <button class="btn-primary" style="width: 100%; padding: 10px;" onclick="openCreateModal(true)">
+          Soumettre ma participation
+        </button>
+      </div>
+
+      <!-- Opportunities Widget -->
+      <div class="widget">
+        <div class="widget-header">
+          <h3>💼 Opportunités</h3>
+          <a href="#" style="font-size: 0.8rem; color: var(--primary-glow); text-decoration: none;" onclick="switchView('opportunities'); return false;">Voir tout</a>
+        </div>
+        <div id="opportunitiesWidgetList"></div>
+      </div>
+
+      <!-- Suggested Creators -->
+      <div class="widget">
+        <div class="widget-header">
+          <h3>✨ Créateurs à suivre</h3>
+        </div>
+        <div class="creator-row">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="avatar" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);">AL</div>
+            <div>
+              <div style="font-size:0.88rem; font-weight:600;">Amina Laurent</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">UI/UX & Motion</div>
+            </div>
+          </div>
+          <button class="btn-secondary" style="padding:6px 12px; font-size:0.78rem;" onclick="toggleFollow(this)">Suivre</button>
+        </div>
+        <div class="creator-row">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4);">MK</div>
+            <div>
+              <div style="font-size:0.88rem; font-weight:600;">Marc-Kévin Dev</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Fullstack Python/React</div>
+            </div>
+          </div>
+          <button class="btn-secondary" style="padding:6px 12px; font-size:0.78rem;" onclick="toggleFollow(this)">Suivre</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav">
+    <button class="action-btn" onclick="switchView('feed')">🏠 Fil</button>
+    <button class="action-btn" onclick="switchView('collabs')">🤝 Collabs</button>
+    <button class="btn-primary" style="padding: 8px 16px;" onclick="openCreateModal(false)">+ Créer</button>
+    <button class="action-btn" onclick="switchView('opportunities')">💼 Offres</button>
+  </nav>
+
+  <!-- MODAL : PUBLIER UNE CRÉATION -->
+  <div class="modal-backdrop" id="createModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Publier une création</h3>
+        <button class="close-btn" onclick="closeModal('createModal')">&times;</button>
+      </div>
+      <form onsubmit="handleCreatePost(event)">
+        <div class="form-group">
+          <label>Titre du projet *</label>
+          <input type="text" id="postTitleInput" required placeholder="Ex: Refonte identité visuelle Kafe Douvanjou" />
+        </div>
+        <div class="form-group">
+          <label>Catégorie *</label>
+          <select id="postCategoryInput">
+            <option value="Design">Design & Branding</option>
+            <option value="Code">Dev & Tech</option>
+            <option value="Motion">Motion & 3D</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description & contexte *</label>
+          <textarea id="postDescInput" rows="3" required placeholder="Expliquez votre démarche créative ou les compétences recherchées..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Ambiance visuelle (Aperçu prototype)</label>
+          <select id="postGradientInput">
+            <option value="linear-gradient(135deg, #2e1065, #7029e8)">Violet Néon (COOL Signature)</option>
+            <option value="linear-gradient(135deg, #0f172a, #0284c7)">Bleu Nuit & Cyan Tech</option>
+            <option value="linear-gradient(135deg, #18181b, #b45309)">Noir Mat & Or Texturé</option>
+            <option value="linear-gradient(135deg, #064e3b, #10b981)">Émeraude Profond</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="postCollabInput" />
+            <span>🤝 Ouvrir ce projet aux collaborations</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="postChallengeInput" />
+            <span>⚡ Soumettre au Défi de la semaine</span>
+          </label>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+          <button type="button" class="btn-secondary" onclick="closeModal('createModal')">Annuler</button>
+          <button type="submit" class="btn-primary">Publier maintenant</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL : DEMANDE DE COLLABORATION -->
+  <div class="modal-backdrop" id="collabModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🤝 Proposer une collaboration</h3>
+        <button class="close-btn" onclick="closeModal('collabModal')">&times;</button>
+      </div>
+      <p id="collabTargetTitle" style="font-size:0.88rem; color:var(--primary-glow); margin-bottom:14px;"></p>
+      <form onsubmit="submitCollabRequest(event)">
+        <input type="hidden" id="collabPostId" />
+        <div class="form-group">
+          <label>Rôle ou compétence que vous apportez *</label>
+          <input type="text" id="collabRoleInput" required placeholder="Ex: Brand Designer, Développeur Front-end..." />
+        </div>
+        <div class="form-group">
+          <label>Message rapide au créateur *</label>
+          <textarea id="collabMsgInput" rows="3" required placeholder="Bonjour ! J'aime beaucoup ton concept, je peux t'aider sur..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn-secondary" onclick="closeModal('collabModal')">Fermer</button>
+          <button type="submit" class="btn-primary">Envoyer la proposition</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // --- ÉTAT DE L'APPLICATION (Simule les tables PostgreSQL) ---
+    let state = {
+      currentView: 'feed',
+      selectedCategory: 'ALL',
+      challengeSubmissionsCount: 68,
+      challengeTarget: 100,
+      posts: [
+        {
+          id: 1,
+          author: 'Domexify Studio',
+          handle: '@domexify',
+          avatar: 'DX',
+          time: 'Il y a 2h',
+          title: 'Identité visuelle & Packaging — Kafe Douvanjou',
+          desc: 'Création d’une identité minimaliste et chaleureuse alliant noir mat, or texturé et typographie moderne pour valoriser le café artisanal.',
+          category: 'Design',
+          gradient: 'linear-gradient(135deg, #18181b, #92400e)',
+          visualLabel: 'Branding • Packaging 3D • Direction Artistique',
+          isCollabOpen: true,
+          collabRequested: false,
+          isChallengeEntry: false,
+          likes: 42,
+          liked: false,
+          saved: false,
+          comments: [
+            { user: 'Amina Laurent', text: 'Le contraste noir mat et or est super élégant !' }
+          ]
+        },
+        {
+          id: 2,
+          author: 'Marc-Kévin Dev',
+          handle: '@mk_codes',
+          avatar: 'MK',
+          time: 'Il y a 5h',
+          title: 'Architecture API temps réel pour application de file d’attente',
+          desc: 'Développement d’un moteur de gestion de tickets virtuels en Python FastAPI + PostgreSQL pour éliminer l’attente physique en agence. Recherche un designer UI/UX pour finaliser l’écran mobile !',
+          category: 'Code',
+          gradient: 'linear-gradient(135deg, #0f172a, #0369a1)',
+          visualLabel: 'Python • FastAPI • PostgreSQL • WebSockets',
+          isCollabOpen: true,
+          collabRequested: false,
+          isChallengeEntry: false,
+          likes: 67,
+          liked: true,
+          saved: false,
+          comments: []
+        },
+        {
+          id: 3,
+          author: 'Amina Laurent',
+          handle: '@amina_ui',
+          avatar: 'AL',
+          time: 'Hier',
+          title: 'Concept Logo Infini — Participation Défi Hebdo',
+          desc: 'Exploration géométrique autour du symbole ∞ en mode sombre avec effets de lueur pour le défi COOL de cette semaine.',
+          category: 'Design',
+          gradient: 'linear-gradient(135deg, #2e1065, #7029e8)',
+          visualLabel: 'Défi Hebdo • Logo Vectoriel • Dark UI',
+          isCollabOpen: false,
+          collabRequested: false,
+          isChallengeEntry: true,
+          likes: 89,
+          liked: false,
+          saved: true,
+          comments: [
+            { user: 'PG Le Tenace', text: 'Très propre, la géométrie est parfaitement équilibrée.' }
+          ]
+        }
+      ],
+      opportunities: [
+        {
+          id: 101,
+          title: 'Designer UI/UX — App Mobile Fintech',
+          company: 'Pa Gen Kanpe',
+          type: 'Freelance',
+          budget: '800 $ - 1 200 $',
+          skills: ['Figma', 'Design System', 'Mobile'],
+          applied: false
+        },
+        {
+          id: 102,
+          title: 'Développeur Fullstack Python / React',
+          company: 'Studio Digital',
+          type: 'Mission 3 mois',
+          budget: '1 500 $ / mois',
+          skills: ['Python', 'PostgreSQL', 'React'],
+          applied: false
+        },
+        {
+          id: 103,
+          title: 'Création Identité Visuelle Complète',
+          company: 'Marque Streetwear',
+          type: 'Forfait',
+          budget: '450 $',
+          skills: ['Logo', 'Branding', 'Mockups'],
+          applied: false
+        }
+      ]
+    };
+
+    // --- NOTIFICATIONS TOAST ---
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // --- NAVIGATION & FILTRES ---
+    function switchView(view) {
+      state.currentView = view;
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+
+      const headings = {
+        feed: 'Fil créatif — Pour toi',
+        collabs: '🤝 Projets ouverts aux collaborations',
+        challenges: '⚡ Participations au Défi de la semaine',
+        opportunities: '💼 Opportunités & Missions disponibles',
+        saved: '🔖 Vos créations sauvegardées'
+      };
+      document.getElementById('sectionHeading').textContent = headings[view] || 'Fil créatif';
+      document.getElementById('filterTabs').style.display = (view === 'opportunities') ? 'none' : 'flex';
+      renderFeed();
+    }
+
+    function setCategory(cat, btnElement) {
+      state.selectedCategory = cat;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      renderFeed();
+    }
+
+    // --- RENDU PRINCIPAL ---
+    function renderFeed() {
+      const container = document.getElementById('feedContainer');
+      const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      // Mise à jour des badges compteurs
+      const openCollabs = state.posts.filter(p => p.isCollabOpen).length;
+      const savedCount = state.posts.filter(p => p.saved).length;
+      document.getElementById('collabCountBadge').textContent = openCollabs;
+      document.getElementById('savedCountBadge').textContent = savedCount;
+
+      // Vue Opportunités dédiée
+      if (state.currentView === 'opportunities') {
+        const filteredOpps = state.opportunities.filter(o =>
+          o.title.toLowerCase().includes(searchQuery) ||
+          o.skills.some(s => s.toLowerCase().includes(searchQuery))
+        );
+        document.getElementById('postsCounter').textContent = `${filteredOpps.length} offre(s)`;
+        container.innerHTML = filteredOpps.map(opp => `
+          <article class="post-card">
+            <div class="post-header">
+              <div>
+                <span class="badge-tag badge-collab">${opp.type}</span>
+                <h3 class="post-title" style="margin-top:8px;">${opp.title}</h3>
+                <span style="font-size:0.84rem; color:var(--text-muted);">${opp.company} • Budget : <strong style="color:#fff;">${opp.budget}</strong></span>
+              </div>
+              <button class="${opp.applied ? 'collab-cta sent' : 'btn-primary'}" onclick="applyOpportunity(${opp.id})">
+                ${opp.applied ? '✓ Candidature envoyée' : 'Postuler avec mon profil'}
+              </button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              ${opp.skills.map(s => `<span class="badge-tag">#${s}</span>`).join('')}
+            </div>
+          </article>
+        `).join('');
+        return;
+      }
+
+      // Filtrage des publications
+      let filtered = [...state.posts];
+
+      if (state.currentView === 'collabs') {
+        filtered = filtered.filter(p => p.isCollabOpen);
+      } else if (state.currentView === 'challenges') {
+        filtered = filtered.filter(p => p.isChallengeEntry);
+      } else if (state.currentView === 'saved') {
+        filtered = filtered.filter(p => p.saved);
+      }
+
+      if (state.selectedCategory === 'TRENDING') {
+        filtered.sort((a, b) => b.likes - a.likes);
+      } else if (state.selectedCategory === 'COLLAB') {
+        filtered = filtered.filter(p => p.isCollabOpen);
+      } else if (state.selectedCategory !== 'ALL') {
+        filtered = filtered.filter(p => p.category === state.selectedCategory);
+      }
+
+      if (searchQuery) {
+        filtered = filtered.filter(p =>
+          p.title.toLowerCase().includes(searchQuery) ||
+          p.desc.toLowerCase().includes(searchQuery) ||
+          p.author.toLowerCase().includes(searchQuery) ||
+          p.category.toLowerCase().includes(searchQuery)
+        );
+      }
+
+      document.getElementById('postsCounter').textContent = `${filtered.length} publication(s)`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="post-card" style="text-align:center; padding:40px 20px;">
+            <p style="font-size:1.1rem; margin-bottom:8px;">Aucune création trouvée ici</p>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:16px;">Essayez un autre filtre ou soyez le premier à publier dans cette catégorie.</p>
+            <button class="btn-primary" onclick="openCreateModal(false)">+ Publier une création</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(post => `
+        <article class="post-card">
+          <div class="post-header">
+            <div class="post-author">
+              <div class="avatar">${post.avatar}</div>
+              <div class="post-author-info">
+                <h4>${post.author} <span style="font-weight:400; color:var(--text-muted);">${post.handle}</span></h4>
+                <span>${post.time}</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+              ${post.isChallengeEntry ? '<span class="badge-tag badge-challenge">⚡ Défi Hebdo</span>' : ''}
+              ${post.isCollabOpen ? '<span class="badge-tag badge-collab">🤝 Collab ouverte</span>' : ''}
+              <span class="badge-tag">${post.category}</span>
+            </div>
+          </div>
+
+          <h3 class="post-title">${post.title}</h3>
+          <p class="post-desc">${post.desc}</p>
+
+          <div class="post-visual" style="background: ${post.gradient};">
+            <div class="post-visual-overlay">
+              <span>✨</span> <span>${post.visualLabel}</span>
+            </div>
+          </div>
+
+          <div class="post-footer">
+            <div class="post-actions">
+              <button class="action-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})">
+                ${post.liked ? '❤️' : '🤍'} <span>${post.likes}</span>
+              </button>
+              <button class="action-btn" onclick="toggleComments(${post.id})">
+                💬 <span>${post.comments.length}</span>
+              </button>
+              <button class="action-btn ${post.saved ? 'saved' : ''}" onclick="toggleSave(${post.id})">
+                ${post.saved ? '🔖 Enregistré' : '🔖 Sauver'}
+              </button>
+            </div>
+
+            ${post.isCollabOpen ? `
+              <button class="collab-cta ${post.collabRequested ? 'sent' : ''}"
+                      onclick="${post.collabRequested ? '' : `openCollabModal(${post.id})`}">
+                ${post.collabRequested ? '✓ Demande envoyée' : '🤝 Proposer une collab'}
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="comments-box" id="comments-${post.id}">
+            <div>
+              ${post.comments.map(c => `
+                <div class="comment-item"><strong>${c.user}</strong> ${c.text}</div>
+              `).join('')}
+            </div>
+            <form class="comment-form" onsubmit="addComment(event, ${post.id})">
+              <input type="text" id="comment-input-${post.id}" placeholder="Ajouter un retour constructif..." required />
+              <button type="submit" class="btn-secondary">Envoyer</button>
+            </form>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderOpportunitiesWidget() {
+      const list = document.getElementById('opportunitiesWidgetList');
+      list.innerHTML = state.opportunities.slice(0, 2).map(opp => `
+        <div class="opp-item">
+          <h4>${opp.title}</h4>
+          <div class="opp-meta">
+            <span>${opp.company}</span>
+            <span style="color:#34d399; font-weight:600;">${opp.budget}</span>
+          </div>
+          <button class="btn-secondary" style="width:100%; padding:6px;" onclick="applyOpportunity(${opp.id})">
+            ${opp.applied ? '✓ Candidature envoyée' : 'Postuler'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // --- INTERACTIONS ---
+    function toggleLike(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      renderFeed();
+    }
+
+    function toggleSave(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.saved = !post.saved;
+      showToast(post.saved ? 'Création ajoutée à vos favoris 🔖' : 'Retiré des favoris');
+      renderFeed();
+    }
+
+    function toggleComments(postId) {
+      const box = document.getElementById(`comments-${postId}`);
+      if (box) box.classList.toggle('open');
+    }
+
+    function addComment(event, postId) {
+      event.preventDefault();
+      const input = document.getElementById(`comment-input-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const post = state.posts.find(p => p.id === postId);
+      post.comments.push({ user: 'PG Le Tenace', text });
+      renderFeed();
+      document.getElementById(`comments-${postId}`).classList.add('open');
+      showToast('Commentaire publié 💬');
+    }
+
+    function toggleFollow(btn) {
+      if (btn.textContent === 'Suivre') {
+        btn.textContent = 'Suivi ✓';
+        btn.style.borderColor = '#10b981';
+        btn.style.color = '#34d399';
+        showToast('Créateur ajouté à votre réseau ✨');
+      } else {
+        btn.textContent = 'Suivre';
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }
+    }
+
+    function applyOpportunity(oppId) {
+      const opp = state.opportunities.find(o => o.id === oppId);
+      if (!opp || opp.applied) return;
+      opp.applied = true;
+      showToast(`Candidature transmise pour « ${opp.title} » 🚀`);
+      renderOpportunitiesWidget();
+      if (state.currentView === 'opportunities') renderFeed();
+    }
+
+    // --- MODALES ---
+    function openCreateModal(isChallenge = false) {
+      document.getElementById('postChallengeInput').checked = isChallenge;
+      document.getElementById('modalTitle').textContent = isChallenge
+        ? '⚡ Soumettre au Défi de la semaine'
+        : 'Publier une création';
+      document.getElementById('createModal').classList.add('open');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    function handleCreatePost(event) {
+      event.preventDefault();
+      const title = document.getElementById('postTitleInput').value.trim();
+      const category = document.getElementById('postCategoryInput').value;
+      const desc = document.getElementById('postDescInput').value.trim();
+      const gradient = document.getElementById('postGradientInput').value;
+      const isCollabOpen = document.getElementById('postCollabInput').checked;
+      const isChallengeEntry = document.getElementById('postChallengeInput').checked;
+
+      const newPost = {
+        id: Date.now(),
+        author: 'PG Le Tenace',
+        handle: '@pg_tenace',
+        avatar: 'PG',
+        time: 'À l’instant',
+        title,
+        desc,
+        category,
+        gradient,
+        visualLabel: `${category} • Aperçu Créatif COOL`,
+        isCollabOpen,
+        collabRequested: false,
+        isChallengeEntry,
+        likes: 1,
+        liked: true,
+        saved: false,
+        comments: []
+      };
+
+      state.posts.unshift(newPost);
+
+      if (isChallengeEntry) {
+        state.challengeSubmissionsCount = Math.min(state.challengeTarget, state.challengeSubmissionsCount + 1);
+        const pct = Math.round((state.challengeSubmissionsCount / state.challengeTarget) * 100);
+        document.getElementById('challengePercentText').textContent = `${pct}% (${state.challengeSubmissionsCount}/${state.challengeTarget})`;
+        document.getElementById('challengeProgressBar').style.width = `${pct}%`;
+        showToast('Participation enregistrée au Défi de la semaine ! ⚡');
+      } else {
+        showToast('Votre création est en ligne sur COOL ! 🎉');
+      }
+
+      event.target.reset();
+      closeModal('createModal');
+      switchView('feed');
+    }
+
+    function openCollabModal(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      document.getElementById('collabPostId').value = post.id;
+      document.getElementById('collabTargetTitle').textContent = `Projet : ${post.title} (par ${post.author})`;
+      document.getElementById('collabModal').classList.add('open');
+    }
+
+    function submitCollabRequest(event) {
+      event.preventDefault();
+      const postId = Number(document.getElementById('collabPostId').value);
+      const post = state.posts.find(p => p.id === postId);
+      if (post) {
+        post.collabRequested = true;
+      }
+      event.target.reset();
+      closeModal('collabModal');
+      renderFeed();
+      showToast('Proposition de collaboration envoyée ! 🤝');
+    }
+
+    // Initialisation
+    renderFeed();
+    renderOpportunitiesWidget();
+  </script>
+</body>
+</html>
